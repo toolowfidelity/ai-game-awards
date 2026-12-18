@@ -8,6 +8,9 @@ let t = languages[language]
 const group = i => categories[i] ? t.characters : t.tech
 const href = i => 'project.html?id='+projects[i].slug+'&lang='+language
 const home = () => 'index.html?lang='+language
+const total = i => projects[i].demoVotes + (state.counts[i] || 0)
+const formatted = i => total(i).toLocaleString(language)
+const tally = i => `<span class="tally"><span>${t.demo}</span><b>${formatted(i)}</b></span>`
 const selected = i => state.mine.includes(i)
 const external = (url,label) => `<a target="_blank" rel="noopener" href="${url}">${label} ↗</a>`
 let state={mine:[],counts:{}}
@@ -34,6 +37,20 @@ function header(){
  $('#language summary').setAttribute('aria-label',t.language+' · '+t.name)
  $('#language div').innerHTML=['en','de','es','fr','pl','ru','uk','ja'].map(code=>languages[code]).map(x=>`<button lang="${x.code}" data-language="${x.code}" aria-pressed="${x===t}">${flag(x)}${x.name}</button>`).join('')
 }
+const eventPhotos = [
+ [2,'The Game Awards 2026','Scott Duwe','The_Game_Awards_2026_stage.jpg'],
+ [0,'GDC Main Stage · 2019','Conables','GDC_Main_Stage_2019.jpg'],
+ [3,'Beat Games · Game Developers Choice Awards 2019','Official GDC','Beat_Games_-_19th_Game_Developers_Choice_Awards_(cropped).jpg'],
+ [1,'Amy Hennig · Game Developers Choice Awards 2019','Official GDC','Amy_hennig_GDCA_2019.jpg']
+]
+function renderEvents(){
+ $('#events').innerHTML=`<h2>${t.events}</h2><p>${t.archive}</p><div class="eventsGrid">${eventPhotos.map(([id,title,author,file])=>{
+  const share=id===0||id===2
+  const license=share?'by-sa/4.0':'by/2.0'
+  return `<figure><a href="event${id}.jpg" target="_blank" rel="noopener"><img src="event${id}.jpg" loading="lazy" alt="${title}"></a>
+  <figcaption>${title}<small>${external('https://commons.wikimedia.org/wiki/File:'+file,author)} · ${external('https://creativecommons.org/licenses/'+license+'/',share?'CC BY-SA 4.0':'CC BY 2.0')}</small></figcaption></figure>`
+ }).join('')}</div>`
+}
 class NomineesPage {
  constructor(){
   this.filter=Number(params.get('filter'))||0
@@ -41,7 +58,8 @@ class NomineesPage {
   this.filters.forEach((b,i)=>b.onclick=()=>{this.filter=i;this.render()})
  }
  render(){
-  $('.status').textContent=t.open
+  $('.status').textContent=t.demo
+  renderEvents()
   $('.hero p').textContent=t.subtitle
   $('.hero a').innerHTML=t.vote+' <span>→</span>'
   $('.hero a').href='#nominees'
@@ -53,7 +71,7 @@ class NomineesPage {
   $('#cards').innerHTML=projects.map((p,i)=>this.filter&&categories[i]!==this.filter-1?'':`
    <a class="card" href="${href(i)}">
     ${p.cover?`<img class="art" alt="" src="${p.cover}" loading="lazy">`:'<span class="art genesis">GENESIS<br>INFINITY ENGINE</span>'}
-    <span class="caption"><span class="tag">${group(i)}</span><strong>${p.title}</strong><small>${p.studio||t.indie} ↗</small></span>
+    <span class="caption"><span class="tag">${group(i)}</span><strong>${p.title}</strong><small>${p.studio||t.indie} ↗</small>${tally(i)}</span>
     ${selected(i)?'<span class="chosen">✓ '+t.chosen+'</span>':''}
    </a>`).join('')
  }
@@ -98,7 +116,10 @@ class ProjectPage {
      </div>
      <a class="next" href="${href(next)}"><span class="tag">${t.next}</span><strong>${projects[next].title} →</strong></a>
     </div>`
-  $('#vote').onclick=async e=>{
+  const voteButton=$('#vote')
+  const target=i===0?$('.actions'):voteButton
+  target.insertAdjacentHTML('beforebegin',tally(i))
+  voteButton.onclick=async e=>{
    e.currentTarget.disabled=true
    if(await sync(selected(i)?'remove'+categories[i]:i))summary('mine')
    else $('#vote').disabled=false
@@ -135,11 +156,12 @@ async function sync(project){
 function summary(action){
  const all=action==='results'
  let html='<h2>'+(all?t.results:t.mine)+'</h2><p>'+(local?t.local:all?t.provisional:t.limit)+'</p>'
+ if(all)html='<h2>'+t.results+'</h2><h3>'+t.demo+'</h3><p>'+t.disclaimer+' '+(local?t.local:t.limit)+'</p>'
  for(let c=0;c<2;c++){
   html+='<h3>'+(c?t.characters:t.tech)+'</h3>'
   const list=projects.map((_,i)=>i).filter(i=>categories[i]===c&&(all||selected(i)))
-  list.sort((a,b)=>(state.counts[b]||0)-(state.counts[a]||0))
-  html+=list.map(i=>`<a class="row" href="${href(i)}">${projects[i].title}<b>${all?state.counts[i]||0:'✓'}</b></a>`).join('')||`<a href="${home()}&filter=${c+1}#nominees">${t.choose} →</a>`
+  list.sort((a,b)=>total(b)-total(a))
+  html+=list.map(i=>`<a class="row" href="${href(i)}">${projects[i].title}<b>${all?formatted(i):'✓'}</b></a>`).join('')||`<a href="${home()}&filter=${c+1}#nominees">${t.choose} →</a>`
  }
  show(html)
 }
@@ -173,10 +195,11 @@ document.addEventListener('click',async e=>{
  }
  if(id!==undefined)location.href=href(+id)
  if(photo!==undefined)page.photo(+photo)
- if(action==='about')show(`<h2>${t.about}</h2><p>${t.info}</p><p>${t.limit} ${local?t.local:''}</p><p>${t.images} · ${external('https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/551770/library_hero.jpg','ECHO / Ultra Ultra')} · ${external('https://flagcdn.com/','Flagcdn')}</p>`)
+ if(action==='about')show(`<h2>${t.about}</h2><p>${t.info}</p><p>${t.limit} ${local?t.local:''}</p><p>${t.disclaimer}</p><p><a href="${home()}#events">${t.events} ↗</a> · ${external('https://flagcdn.com/','Flagcdn')}</p>`)
  else if(action&&await sync())summary(action)
 })
 header()
 sync()
 window.addEventListener('pageshow',e=>{if(e.persisted)sync()})
+
 
