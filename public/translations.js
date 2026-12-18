@@ -166,7 +166,11 @@ const languages = {
         "Копирование действий, циклы освещения",
         "Во время отключения света можно применить приём, которому не хочется учить врагов."
       ]
-    ]
+    ],
+    "demo": "Демо-голоса",
+    "disclaimer": "Числа вымышлены для демонстрации. Ваш голос меняет счётчик на единицу.",
+    "events": "Фотографии событий",
+    "archive": "Архивные фотографии с других игровых мероприятий."
   },
   "en": {
     "code": "en",
@@ -335,7 +339,11 @@ const languages = {
         "Action imitation, light cycles",
         "Blackouts let you use tactics you want to keep from your enemies."
       ]
-    ]
+    ],
+    "demo": "Demo votes",
+    "disclaimer": "These sample totals are fictional. Your vote changes the count by one.",
+    "events": "Event photos",
+    "archive": "Scenes from other gaming events, shown for reference."
   },
   "fr": {
     "code": "fr",
@@ -504,7 +512,11 @@ const languages = {
         "Imitation, cycles de lumière",
         "Le noir permet d’employer une tactique sans l’enseigner aux ennemis."
       ]
-    ]
+    ],
+    "demo": "Votes simulés",
+    "disclaimer": "Ces chiffres sont fictifs. Votre vote modifie le total d’une voix.",
+    "events": "Photos",
+    "archive": "Images d’archives d’autres événements du jeu vidéo."
   },
   "es": {
     "code": "es",
@@ -673,7 +685,11 @@ const languages = {
         "Imitación, ciclos de luz",
         "Los apagones permiten usar tácticas sin enseñárselas al enemigo."
       ]
-    ]
+    ],
+    "demo": "Votos simulados",
+    "disclaimer": "Las cifras son ficticias. Tu voto cambia el total en una unidad.",
+    "events": "Fotos",
+    "archive": "Fotografías de archivo de otros eventos de videojuegos."
   },
   "de": {
     "code": "de",
@@ -842,7 +858,11 @@ const languages = {
         "Nachahmung, Lichtzyklen",
         "Im Dunkeln kannst du Tricks einsetzen, die deine Gegner nicht lernen sollen."
       ]
-    ]
+    ],
+    "demo": "Demo-Stimmen",
+    "disclaimer": "Diese Zahlen sind fiktiv. Deine Stimme ändert den Zähler um eins.",
+    "events": "Fotos",
+    "archive": "Archivbilder von anderen Gaming-Veranstaltungen."
   },
   "uk": {
     "code": "uk",
@@ -1011,7 +1031,11 @@ const languages = {
         "Наслідування, цикли освітлення",
         "У темряві можна застосувати прийоми, яких не хочеться навчати ворогів."
       ]
-    ]
+    ],
+    "demo": "Демо-голоси",
+    "disclaimer": "Числа вигадані для демонстрації. Ваш голос змінює лічильник на одиницю.",
+    "events": "Фото подій",
+    "archive": "Архівні фотографії з інших ігрових заходів."
   },
   "pl": {
     "code": "pl",
@@ -1180,7 +1204,11 @@ const languages = {
         "Naśladowanie, cykle światła",
         "W ciemności można użyć sztuczek, których nie chcemy nauczyć wrogów."
       ]
-    ]
+    ],
+    "demo": "Głosy demo",
+    "disclaimer": "Liczby są fikcyjne. Twój głos zmienia wynik o jeden.",
+    "events": "Zdjęcia",
+    "archive": "Archiwalne zdjęcia z innych wydarzeń branży gier."
   },
   "ja": {
     "code": "ja",
@@ -1349,6 +1377,10 @@ const languages = {
         "行動の模倣、明暗の周期",
         "停電中は敵に覚えられたくない技を使えます。"
       ]
-    ]
+    ],
+    "demo": "デモ票数",
+    "disclaimer": "票数は架空のものです。投票すると表示が1票変わります。",
+    "events": "イベント写真",
+    "archive": "他のゲームイベントの記録写真です。"
   }
 }

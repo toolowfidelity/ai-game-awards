@@ -56,7 +56,8 @@ const projects = [
       "Procedural Generation",
       "Artificial Intelligence in Gaming",
       "Experimental Game Systems"
-    ]
+    ],
+    "demoVotes": 213846
   },
   {
     "slug": "genie-3",
@@ -117,7 +118,8 @@ const projects = [
         "features": "テキスト入力、自由な移動",
         "innovation": "移動に応じて風景が変化し、振り返ったときにも細部が保たれます。"
       }
-    }
+    },
+    "demoVotes": 284197
   },
   {
     "slug": "muse",
@@ -178,7 +180,8 @@ const projects = [
         "features": "映像生成、コントローラー入力",
         "innovation": "最初の映像を変更し、複数の展開を比較できます。"
       }
-    }
+    },
+    "demoVotes": 167584
   },
   {
     "slug": "pubg-ally",
@@ -243,7 +246,8 @@ const projects = [
         "features": "音声認識、状況判断",
         "innovation": "一度の呼びかけに言葉と戦場での行動の両方で応えます。"
       }
-    }
+    },
+    "demoVotes": 256739
   },
   {
     "slug": "neo-npc",
@@ -304,7 +308,8 @@ const projects = [
         "features": "自由対話、人物ごとの知識",
         "innovation": "脚本家が知識の範囲を決め、プレイヤーが信頼を得る方法を選びます。"
       }
-    }
+    },
+    "demoVotes": 183612
   },
   {
     "slug": "ai-dungeon",
@@ -369,7 +374,8 @@ const projects = [
         "features": "文章入力、物語の編集",
         "innovation": "過去の場面を書き直すと、その変更が続きに反映されます。"
       }
-    }
+    },
+    "demoVotes": 223907
   },
   {
     "slug": "alphago",
@@ -430,7 +436,8 @@ const projects = [
         "features": "局面評価、木探索",
         "innovation": "二つのネットワークが膨大な候補から有望な着手に探索を絞ります。"
       }
-    }
+    },
+    "demoVotes": 310825
   },
   {
     "slug": "sima-2",
@@ -491,7 +498,8 @@ const projects = [
         "features": "自然言語、キーボードとマウス",
         "innovation": "別のゲームにも技能を応用し、行動計画を説明できます。"
       }
-    }
+    },
+    "demoVotes": 178634
   },
   {
     "slug": "capture-the-flag",
@@ -552,7 +560,8 @@ const projects = [
         "features": "チーム報酬、変化するマップ",
         "innovation": "役割を指定しなくても旗を持つ仲間を護衛するようになります。"
       }
-    }
+    },
+    "demoVotes": 132076
   },
   {
     "slug": "alphastar",
@@ -613,7 +622,8 @@ const projects = [
         "features": "リプレイ分析、訓練リーグ",
         "innovation": "多様な相手と対戦し、珍しい戦術への対処法を学びます。"
       }
-    }
+    },
+    "demoVotes": 243961
   },
   {
     "slug": "muzero",
@@ -674,7 +684,8 @@ const projects = [
         "features": "報酬予測、手順の計画",
         "innovation": "未来の全画面を描かず、判断に必要な結果を予測します。"
       }
-    }
+    },
+    "demoVotes": 150312
   },
   {
     "slug": "minecraft-vpt",
@@ -735,7 +746,8 @@ const projects = [
         "features": "動画分析、操作の推定",
         "innovation": "少量のラベル付きデータを使い、通常の動画からキー操作を推定します。"
       }
-    }
+    },
+    "demoVotes": 195624
   },
   {
     "slug": "openai-five",
@@ -796,7 +808,8 @@ const projects = [
         "features": "自己対戦、報酬の共有",
         "innovation": "チームのために個人の利益を譲るタイミングを学びます。"
       }
-    }
+    },
+    "demoVotes": 268350
   },
   {
     "slug": "hide-and-seek",
@@ -857,7 +870,8 @@ const projects = [
         "features": "物理演算、マルチエージェント学習",
         "innovation": "道具の使用に報酬を与えなくても、競争から使い方が生まれます。"
       }
-    }
+    },
+    "demoVotes": 117895
   },
   {
     "slug": "cicero",
@@ -918,7 +932,8 @@ const projects = [
         "features": "対話、戦略立案",
         "innovation": "会話が命令に影響し、作戦が同盟相手への提案に反映されます。"
       }
-    }
+    },
+    "demoVotes": 142571
   },
   {
     "slug": "suck-up",
@@ -983,7 +998,8 @@ const projects = [
         "features": "音声入力、変装",
         "innovation": "住人は服装と作り話の両方から判断します。"
       }
-    }
+    },
+    "demoVotes": 162384
   },
   {
     "slug": "vaudeville",
@@ -1048,7 +1064,8 @@ const projects = [
         "features": "自由な質問、返答生成",
         "innovation": "自分の質問で証言を比べ、仮説を検証できます。"
       }
-    }
+    },
+    "demoVotes": 121503
   },
   {
     "slug": "ai2u-with-you-til-the-end",
@@ -1113,7 +1130,8 @@ const projects = [
         "features": "自由対話、アイテム探索",
         "innovation": "説得が仕掛けを解く手順の一部になります。"
       }
-    }
+    },
+    "demoVotes": 115238
   },
   {
     "slug": "middle-earth-shadow-of-war",
@@ -1178,7 +1196,8 @@ const projects = [
         "features": "階級、戦闘の記憶",
         "innovation": "敗北で相手が昇進し、個人的な因縁が続くことがあります。"
       }
-    }
+    },
+    "demoVotes": 347618
   },
   {
     "slug": "galactic-civilizations-iv",
@@ -1243,7 +1262,8 @@ const projects = [
         "features": "勢力作成、テキスト入力",
         "innovation": "文化の説明から歴史とゲーム上の特性を作ります。"
       }
-    }
+    },
+    "demoVotes": 129654
   },
   {
     "slug": "alien-isolation",
@@ -1308,7 +1328,8 @@ const projects = [
         "features": "音の追跡、隠れ場所の捜索",
         "innovation": "同じ音でも居場所を知られたり、敵を誘導できたりします。"
       }
-    }
+    },
+    "demoVotes": 378265
   },
   {
     "slug": "left-4-dead-2",
@@ -1373,7 +1394,8 @@ const projects = [
         "features": "攻撃の緩急、物資の配置",
         "innovation": "攻撃の強さに加え、通行可能な経路も変えます。"
       }
-    }
+    },
+    "demoVotes": 326408
   },
   {
     "slug": "hello-neighbor",
@@ -1438,7 +1460,8 @@ const projects = [
         "features": "経路分析、わな",
         "innovation": "一度成功した侵入経路が次には危険になることがあります。"
       }
-    }
+    },
+    "demoVotes": 207542
   },
   {
     "slug": "ai-roguelite",
@@ -1503,7 +1526,8 @@ const projects = [
         "features": "アイテム作成、文章による戦闘",
         "innovation": "素材の説明が意外な組み合わせの結果を左右します。"
       }
-    }
+    },
+    "demoVotes": 104863
   },
   {
     "slug": "event-0",
@@ -1568,7 +1592,8 @@ const projects = [
         "features": "文字入力、対話",
         "innovation": "コンピューターとの関係が船の設備を操作する鍵になります。"
       }
-    }
+    },
+    "demoVotes": 136079
   },
   {
     "slug": "echo",
@@ -1633,6 +1658,7 @@ const projects = [
         "features": "行動の模倣、明暗の周期",
         "innovation": "停電中は敵に覚えられたくない技を使えます。"
       }
-    }
+    },
+    "demoVotes": 194235
   }
 ]
