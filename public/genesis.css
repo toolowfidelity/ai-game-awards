@@ -87,3 +87,4 @@
 .gie h2{overflow-wrap:anywhere}
 }
 @media(prefers-reduced-motion:reduce){.pipeline div{animation:none}}
+.instrument input{margin:0;padding:0}.instrument #grid{width:auto;vertical-align:middle;margin-right:6px}.instrument #seed{padding:5px 0}
