@@ -1,0 +1,89 @@
+.gie{--mint:#65ebbb;--line:#253832;--amber:#efbf79;background:#080e0e;color:#f2f7f5}
+.gie header,.gie footer{background:#070d0e}
+.gie #counter,.gie .tag,.gie a:hover,.gie button:hover{color:var(--mint)}
+.gie nav a:nth-child(2){box-shadow:inset 0 -3px var(--mint)}
+.gie #project{overflow:clip}
+.gie .wrap{max-width:1430px}
+.gie h2{font-size:clamp(30px,3.5vw,62px);letter-spacing:-.04em;text-transform:none;line-height:1.08}
+.gie p{color:#b9c9c6;font-size:clamp(16px,1.28vw,21px);line-height:1.65}
+.eyeg,.gie small,.photog,.back{font:12px/1.45 Consolas,monospace;letter-spacing:.06em}
+.eyeg{text-transform:uppercase;color:var(--mint);letter-spacing:.15em;margin-bottom:18px}
+.eyeg i{display:inline-block;width:8px;height:8px;background:currentColor;border-radius:100%;box-shadow:0 0 15px currentColor}
+.landscape{position:relative;isolation:isolate;background:#050e10}
+.landscape:before,.landscape:after{content:"";position:absolute;inset:0;z-index:-1}
+.landscape:before{left:21%;background:url(gie.jpg) center 45%/cover}
+.landscape:after{background:linear-gradient(90deg,#050e10 21%,#050e10c9 35%,transparent 70%),linear-gradient(0deg,#080e0e,transparent 27%,transparent 80%,#050e1070)}
+.landscape .wrap{padding:32px 0 6vw;position:relative}
+.back{display:inline-block;margin-bottom:clamp(54px,5vw,90px);color:#c2d3d0}
+.landscape h1{font-size:clamp(80px,9.6vw,165px);line-height:.78;letter-spacing:-.028em;margin:25px 0}
+.landscape h1 span{font-size:.69em;color:#b5f5db}
+.landscape p{color:#edf4f1;font-size:clamp(17px,1.6vw,28px);line-height:1.36;letter-spacing:-.02em}
+.actions{display:flex;gap:14px;margin:32px 0 10px}
+.actions .primary,.actions button{padding:0 24px;height:54px;font:bold 13px Arial;letter-spacing:.03em;text-transform:uppercase}
+.actions .primary{color:#041913;background:var(--mint)}
+.actions .primary:hover{background:white;color:black!important}
+.actions button{border:1px solid #ffffff77;background:#07121388}
+.photog{position:absolute;right:0;bottom:19px;color:#c7d8d3;font-size:11px}
+.awards{padding:32px 0;border-block:1px solid var(--line)}
+.awards>div:last-child{display:flex;gap:22px;flex-wrap:wrap;font-size:14px}
+.awards span:before{content:'✦';color:var(--amber);margin-right:8px}
+.gie .wrap>section{padding:clamp(50px,6vw,110px) 0;border-bottom:1px solid var(--line)}
+.gstory,.gpair,.gthree,.labgrid{display:grid;gap:6vw;align-items:center;grid-template-columns:1fr 1fr}
+.gstory{grid-template-columns:2fr 3fr}
+.gstory img{width:100%;height:100%;max-height:610px;object-fit:cover}
+.gstory p+.eyeg{margin-top:54px}
+.thesis h2{max-width:23em;color:#d1f4e7}
+.thesis p,#lab>p{max-width:750px}
+.laboratory,#ranking{background:#0e1818;border:1px solid var(--line);margin-top:32px}
+.layerbar,.pan,#seedForm,#key{display:flex;flex-wrap:wrap;gap:8px}
+.layerbar,#key,.raw{padding:18px}
+.layerbar button,.pan button,#seedForm button{border:1px solid #3c524d;padding:12px 16px;font-size:14px}
+.layerbar button[aria-pressed=true],#seedForm button{background:var(--mint);color:#03120d;font-weight:bold}
+.labgrid{grid-template-columns:1.35fr 1fr;align-items:start;gap:0}
+.maparea{position:relative;overflow:hidden}
+#terrain{width:100%;display:block;cursor:crosshair}
+#pin,#center,.scale{pointer-events:none;position:absolute}
+#pin{border:2px solid white;box-shadow:0 0 0 2px black;width:16px;height:16px;border-radius:50%;transform:translate(-50%,-50%)}
+#center,.scale{font:12px monospace;background:#071213ba;padding:7px}
+#center{left:12px;top:12px}.scale{right:12px;bottom:12px;width:12.5%;border-top:2px solid white;text-align:center;padding:4px 0;font-size:10px}
+#key{font-size:13px;gap:10px 16px;align-items:center}
+#key i{display:inline-block;width:10px;height:10px;margin-right:5px}
+#key b{height:7px;flex:1}
+.instrument{padding:1vw 2.4vw;min-width:0}
+#seedForm label{display:flex;align-items:center;flex:1;min-width:112px;background:#060d0d;padding:9px;gap:6px;font:12px monospace}
+#seed{font:16px monospace;background:none;width:100%;color:white;border:none;min-width:0}
+.pan{margin:13px 0}.pan button{flex:auto;padding:8px}
+.instrument label{font-size:13px;color:#bbccca;accent-color:var(--mint)}
+.instrument .eyeg{margin:32px 0 10px}
+#coords,#chunkId{font:14px monospace;margin:10px 0;color:#a8c4bd}
+#readings>div{margin:22px 0 0;position:relative;padding-bottom:10px;border-bottom:4px solid #273b36}
+#readings b,.rank b{float:right;font:15px monospace}
+#readings i,.rank i{position:absolute;left:0;bottom:-4px;height:4px}
+.raw{border-top:1px solid var(--line);color:var(--mint)}
+.raw summary{cursor:pointer}.raw .gpair{margin-top:24px;align-items:start}.raw pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#d3e9df;background:#060f10;padding:14px}
+.equation,.winner{font:clamp(16px,1.5vw,26px) monospace;color:var(--amber)}
+#ranking{padding:28px;margin:0}.rank{position:relative;margin-bottom:20px;padding-bottom:8px}.rank i{background:#415751}.win{color:var(--mint)}.win i{background:var(--mint)}
+.pipeline,.gthree{display:grid;grid-template-columns:repeat(5,1fr);gap:15px;margin-top:36px}
+.pipeline div{background:#101c1a;padding:20px 14px;border-bottom:2px solid #385749;animation:glow 5s calc(var(--n)*1s) infinite;overflow-wrap:anywhere}
+.pipeline small{display:block;color:var(--amber);margin-bottom:18px}
+@keyframes glow{10%{border-color:#68fabe;background:#1b3930}}
+.gthree{grid-template-columns:repeat(3,1fr);align-items:start;gap:4vw}
+.gthree h3,.usage small,.author small{color:var(--amber)}
+.usage>div+div>div{padding:14px;border-top:1px solid var(--line)}
+.usage small{margin-right:14px}
+.end{background:linear-gradient(90deg,#020d0de0,#0515114a),url(falls.jpg) center/cover;padding:10vw 0;font:bold clamp(24px,3.5vw,62px)/1.15 Arial;letter-spacing:-.04em}
+.credits{padding:24px 0;font-size:13px;color:#acbeb9;line-height:1.7}
+.gie .next{display:grid}
+@media(max-width:930px){
+.labgrid,.gpair,.gstory,.gthree{grid-template-columns:100%;gap:24px}
+.instrument{padding:18px}.gstory img{height:260px}.pipeline{grid-template-columns:1fr 1fr}
+.landscape:before{left:0;background-position:65% 40%}
+.landscape:after{background:linear-gradient(0deg,#080e0e,#030b0c99 52%,#030b0c22 80%,#030b0c99)}
+.landscape .wrap{padding-bottom:56px}.back{margin-bottom:210px}
+.landscape h1{font-size:clamp(48px,15vw,104px)}
+.actions{flex-wrap:wrap;gap:8px}.actions button,.actions .primary{padding:0 12px;font-size:11px;height:46px}
+.layerbar button{flex:auto;font-size:12px;padding:10px}
+.awards>div:last-child{gap:12px}
+.gie h2{overflow-wrap:anywhere}
+}
+@media(prefers-reduced-motion:reduce){.pipeline div{animation:none}}
