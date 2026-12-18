@@ -3,7 +3,7 @@ const modal = $('dialog'), panel = $('article')
 const params = new URLSearchParams(location.search)
 const local = location.protocol === 'file:' || location.hostname.endsWith('.github.io')
 let language = params.get('lang') || localStorage.getItem('awardsLanguage')
-if (!Object.hasOwn(languages,language)) language = 'ru'
+if (!Object.hasOwn(languages,language)) language = 'en'
 let t = languages[language]
 const group = i => categories[i] ? t.characters : t.tech
 const href = i => 'project.html?id='+projects[i].slug+'&lang='+language
@@ -32,7 +32,7 @@ function header(){
  const flag=x=>`<img src="flag${x.flag}.png" alt="" width="24" height="16">`
  $('#language summary').innerHTML=flag(t)+language.toUpperCase()+' ⌄'
  $('#language summary').setAttribute('aria-label',t.language+' · '+t.name)
- $('#language div').innerHTML=Object.values(languages).map(x=>`<button lang="${x.code}" data-language="${x.code}" aria-pressed="${x===t}">${flag(x)}${x.name}</button>`).join('')
+ $('#language div').innerHTML=['en','de','es','fr','pl','ru','uk','ja'].map(code=>languages[code]).map(x=>`<button lang="${x.code}" data-language="${x.code}" aria-pressed="${x===t}">${flag(x)}${x.name}</button>`).join('')
 }
 class NomineesPage {
  constructor(){
@@ -68,7 +68,7 @@ class ProjectPage {
  render(){
   const p=this.project,i=this.index
   if(!p)return
-  const {description,features,innovation}=p.text[language] || p.text.ru
+  const {description,features,innovation}=p.text[language] || p.text.en
   const next=(i+1)%projects.length
   const current=state.mine.find(j=>categories[j]===categories[i])
   document.title=p.title+' — AI Game Awards 2026'
@@ -144,14 +144,18 @@ function summary(action){
  show(html)
 }
 $('#close').onclick=()=>modal.close()
-$('#menu').onclick=()=>$('nav').classList.toggle('open')
+function toggleMenu(open){
+ $('nav').classList.toggle('open',open)
+ $('#menu').setAttribute('aria-expanded',String(open))
+}
+$('#menu').onclick=()=>toggleMenu(!$('nav').classList.contains('open'))
 document.addEventListener('keydown',e=>{
- if(e.key==='Escape')$('#language').open=false
+ if(e.key==='Escape'){ $('#language').open=false; toggleMenu(false) }
  if(modal.open&&modal.classList.contains('zoom')&&['ArrowLeft','ArrowRight'].includes(e.key))
   page.photo(page.focus+(e.key==='ArrowLeft'?-1:1))
 })
 document.addEventListener('click',async e=>{
- if(!e.target.closest('#menu'))$('nav').classList.remove('open')
+ if(!e.target.closest('#menu'))toggleMenu(false)
  if(!e.target.closest('#language'))$('#language').open=false
  const button=e.target.closest('button')
  if(!button)return
